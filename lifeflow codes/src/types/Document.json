@@ -1,0 +1,69 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document title or name"
+    },
+    "content": {
+      "type": "string",
+      "description": "Extracted text content from the document"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL to the uploaded file"
+    },
+    "file_type": {
+      "type": "string",
+      "enum": [
+        "note",
+        "bill",
+        "photo",
+        "document",
+        "savings",
+        "insurance",
+        "emi",
+        "other"
+      ],
+      "description": "Type of document"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "AI-generated tags for categorization"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount if it's a bill or expense"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Document date"
+    },
+    "summary": {
+      "type": "string",
+      "description": "AI-generated summary of the document"
+    },
+    "financial_category": {
+      "type": "string",
+      "enum": [
+        "expense",
+        "savings",
+        "insurance",
+        "emi",
+        "income",
+        "investment"
+      ],
+      "description": "Financial category for better tracking"
+    }
+  },
+  "required": [
+    "title",
+    "content",
+    "file_type"
+  ]
+}

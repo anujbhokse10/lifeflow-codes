@@ -1,0 +1,26 @@
+{
+  "name": "ChatMessage",
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "description": "The message content"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "user",
+        "assistant"
+      ],
+      "description": "Who sent the message"
+    },
+    "context": {
+      "type": "object",
+      "description": "Additional context like related documents or reminders"
+    }
+  },
+  "required": [
+    "message",
+    "role"
+  ]
+}

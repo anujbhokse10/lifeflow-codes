@@ -1,0 +1,51 @@
+{
+  "name": "Reminder",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Reminder title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the reminder is due"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the reminder is completed"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "medium",
+      "description": "Priority level"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "personal",
+        "work",
+        "shopping",
+        "health",
+        "finance",
+        "other"
+      ],
+      "default": "personal",
+      "description": "Category of reminder"
+    }
+  },
+  "required": [
+    "title",
+    "due_date"
+  ]
+}
